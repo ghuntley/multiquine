@@ -1,0 +1,354 @@
+# Declarative Multiquine Language Spec (.mq) — Record (via /tools/comet31b/record.py)
+id            = "recordlang"
+name          = "Record"
+ext           = ".rec"
+guest         = "python"
+args          = ["-B", "/tools/comet31b/record.py"]
+selector_mode = "stdin"
+category      = "extended_hosted"
+notes         = "33-line regex esolang (Record) with native R stdin selector & pure O(1) hex decoder"
+prefix        = "CO P \""
+suffix        = "\"\n"
+trailing_nl   = true
+body <<<MQ
+R t
+RE 5 "^.+$" t
+RE 6 "x" ""
+CO t "recordlang"
+CO rem P
+RE 342 "^([^:,]+):([^:,]*):([^:,]*):([^:,]*)(?:,(.*))?$" rem rid rp rs rb rem
+RE 1 "(.*)" "" pair
+CO pair rid
+CO pair ":"
+CO pair t
+RE 7 "^([^:]*):\\1$" pair
+CO cur rp
+CO ph "0"
+RE 329 "^([0-9a-f][0-9a-f])(.*)$" cur hx cur
+RE 18 "^0.$" hx
+RE 31 "x" ""
+RE 20 "^2.$" hx
+RE 38 "x" ""
+RE 22 "^3.$" hx
+RE 87 "x" ""
+RE 24 "^4.$" hx
+RE 136 "x" ""
+RE 26 "^5.$" hx
+RE 185 "x" ""
+RE 28 "^6.$" hx
+RE 234 "x" ""
+RE 30 "^7.$" hx
+RE 283 "x" ""
+RE 342 "x" ""
+RE 34 "^09$" hx
+D "\t"
+RE 15 "x" ""
+RE 37 "^0a$" hx
+D "\n"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 41 "^20$" hx
+D " "
+RE 15 "x" ""
+RE 44 "^21$" hx
+D "!"
+RE 15 "x" ""
+RE 47 "^22$" hx
+D "\""
+RE 15 "x" ""
+RE 50 "^23$" hx
+D "#"
+RE 15 "x" ""
+RE 53 "^24$" hx
+D "$"
+RE 15 "x" ""
+RE 56 "^25$" hx
+D "%"
+RE 15 "x" ""
+RE 59 "^26$" hx
+D "&"
+RE 15 "x" ""
+RE 62 "^27$" hx
+D "'"
+RE 15 "x" ""
+RE 65 "^28$" hx
+D "("
+RE 15 "x" ""
+RE 68 "^29$" hx
+D ")"
+RE 15 "x" ""
+RE 71 "^2a$" hx
+D "*"
+RE 15 "x" ""
+RE 74 "^2b$" hx
+D "+"
+RE 15 "x" ""
+RE 77 "^2c$" hx
+D ","
+RE 15 "x" ""
+RE 80 "^2d$" hx
+D "-"
+RE 15 "x" ""
+RE 83 "^2e$" hx
+D "."
+RE 15 "x" ""
+RE 86 "^2f$" hx
+D "/"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 90 "^30$" hx
+D "0"
+RE 15 "x" ""
+RE 93 "^31$" hx
+D "1"
+RE 15 "x" ""
+RE 96 "^32$" hx
+D "2"
+RE 15 "x" ""
+RE 99 "^33$" hx
+D "3"
+RE 15 "x" ""
+RE 102 "^34$" hx
+D "4"
+RE 15 "x" ""
+RE 105 "^35$" hx
+D "5"
+RE 15 "x" ""
+RE 108 "^36$" hx
+D "6"
+RE 15 "x" ""
+RE 111 "^37$" hx
+D "7"
+RE 15 "x" ""
+RE 114 "^38$" hx
+D "8"
+RE 15 "x" ""
+RE 117 "^39$" hx
+D "9"
+RE 15 "x" ""
+RE 120 "^3a$" hx
+D ":"
+RE 15 "x" ""
+RE 123 "^3b$" hx
+D ";"
+RE 15 "x" ""
+RE 126 "^3c$" hx
+D "<"
+RE 15 "x" ""
+RE 129 "^3d$" hx
+D "="
+RE 15 "x" ""
+RE 132 "^3e$" hx
+D ">"
+RE 15 "x" ""
+RE 135 "^3f$" hx
+D "?"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 139 "^40$" hx
+D "@"
+RE 15 "x" ""
+RE 142 "^41$" hx
+D "A"
+RE 15 "x" ""
+RE 145 "^42$" hx
+D "B"
+RE 15 "x" ""
+RE 148 "^43$" hx
+D "C"
+RE 15 "x" ""
+RE 151 "^44$" hx
+D "D"
+RE 15 "x" ""
+RE 154 "^45$" hx
+D "E"
+RE 15 "x" ""
+RE 157 "^46$" hx
+D "F"
+RE 15 "x" ""
+RE 160 "^47$" hx
+D "G"
+RE 15 "x" ""
+RE 163 "^48$" hx
+D "H"
+RE 15 "x" ""
+RE 166 "^49$" hx
+D "I"
+RE 15 "x" ""
+RE 169 "^4a$" hx
+D "J"
+RE 15 "x" ""
+RE 172 "^4b$" hx
+D "K"
+RE 15 "x" ""
+RE 175 "^4c$" hx
+D "L"
+RE 15 "x" ""
+RE 178 "^4d$" hx
+D "M"
+RE 15 "x" ""
+RE 181 "^4e$" hx
+D "N"
+RE 15 "x" ""
+RE 184 "^4f$" hx
+D "O"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 188 "^50$" hx
+D "P"
+RE 15 "x" ""
+RE 191 "^51$" hx
+D "Q"
+RE 15 "x" ""
+RE 194 "^52$" hx
+D "R"
+RE 15 "x" ""
+RE 197 "^53$" hx
+D "S"
+RE 15 "x" ""
+RE 200 "^54$" hx
+D "T"
+RE 15 "x" ""
+RE 203 "^55$" hx
+D "U"
+RE 15 "x" ""
+RE 206 "^56$" hx
+D "V"
+RE 15 "x" ""
+RE 209 "^57$" hx
+D "W"
+RE 15 "x" ""
+RE 212 "^58$" hx
+D "X"
+RE 15 "x" ""
+RE 215 "^59$" hx
+D "Y"
+RE 15 "x" ""
+RE 218 "^5a$" hx
+D "Z"
+RE 15 "x" ""
+RE 221 "^5b$" hx
+D "["
+RE 15 "x" ""
+RE 224 "^5c$" hx
+D "\\"
+RE 15 "x" ""
+RE 227 "^5d$" hx
+D "]"
+RE 15 "x" ""
+RE 230 "^5e$" hx
+D "^"
+RE 15 "x" ""
+RE 233 "^5f$" hx
+D "_"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 237 "^60$" hx
+D "`"
+RE 15 "x" ""
+RE 240 "^61$" hx
+D "a"
+RE 15 "x" ""
+RE 243 "^62$" hx
+D "b"
+RE 15 "x" ""
+RE 246 "^63$" hx
+D "c"
+RE 15 "x" ""
+RE 249 "^64$" hx
+D "d"
+RE 15 "x" ""
+RE 252 "^65$" hx
+D "e"
+RE 15 "x" ""
+RE 255 "^66$" hx
+D "f"
+RE 15 "x" ""
+RE 258 "^67$" hx
+D "g"
+RE 15 "x" ""
+RE 261 "^68$" hx
+D "h"
+RE 15 "x" ""
+RE 264 "^69$" hx
+D "i"
+RE 15 "x" ""
+RE 267 "^6a$" hx
+D "j"
+RE 15 "x" ""
+RE 270 "^6b$" hx
+D "k"
+RE 15 "x" ""
+RE 273 "^6c$" hx
+D "l"
+RE 15 "x" ""
+RE 276 "^6d$" hx
+D "m"
+RE 15 "x" ""
+RE 279 "^6e$" hx
+D "n"
+RE 15 "x" ""
+RE 282 "^6f$" hx
+D "o"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 286 "^70$" hx
+D "p"
+RE 15 "x" ""
+RE 289 "^71$" hx
+D "q"
+RE 15 "x" ""
+RE 292 "^72$" hx
+D "r"
+RE 15 "x" ""
+RE 295 "^73$" hx
+D "s"
+RE 15 "x" ""
+RE 298 "^74$" hx
+D "t"
+RE 15 "x" ""
+RE 301 "^75$" hx
+D "u"
+RE 15 "x" ""
+RE 304 "^76$" hx
+D "v"
+RE 15 "x" ""
+RE 307 "^77$" hx
+D "w"
+RE 15 "x" ""
+RE 310 "^78$" hx
+D "x"
+RE 15 "x" ""
+RE 313 "^79$" hx
+D "y"
+RE 15 "x" ""
+RE 316 "^7a$" hx
+D "z"
+RE 15 "x" ""
+RE 319 "^7b$" hx
+D "{"
+RE 15 "x" ""
+RE 322 "^7c$" hx
+D "|"
+RE 15 "x" ""
+RE 325 "^7d$" hx
+D "}"
+RE 15 "x" ""
+RE 328 "^7e$" hx
+D "~"
+RE 15 "x" ""
+RE 342 "x" ""
+RE 336 "^0$" ph
+D P
+RE 1 "(.*)" "" cur
+CO cur rs
+RE 1 "(.*)" "" ph
+CO ph "1"
+RE 15 "x" ""
+RE 342 "^1$" ph
+RE 1 "(.*)" "" cur
+CO cur rb
+RE 1 "(.*)" "" ph
+CO ph "2"
+RE 15 "x" ""
+MQ

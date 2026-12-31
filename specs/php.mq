@@ -1,0 +1,19 @@
+# Declarative Multiquine Language Spec (.mq) — PHP 8.2.6
+id            = "php"
+name          = "PHP 8.2.6"
+ext           = ".php"
+guest         = "php"
+args          = ["-q"]
+selector_mode = "argv"
+category      = "core"
+notes         = "Standalone PHP CGI 8.2.6 WASI runtime ($argv[1], defaults to self)"
+prefix        = "<?php\n$P=\""
+suffix        = "\";\n"
+trailing_nl   = true
+body <<<MQ
+$t=(isset($argv[1])&&$argv[1]!=="")?$argv[1]:"{{SELF}}";
+foreach(explode(",",$P) as $e){
+  list($id,$p,$s,$b)=explode(":",$e);
+  if($id===$t){echo hex2bin($p).$P.hex2bin($s).hex2bin($b);break;}
+}
+MQ

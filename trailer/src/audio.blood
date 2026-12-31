@@ -1,0 +1,375 @@
+/// Pure Blood 0.0.24 48 kHz 16-bit stereo 142 BPM Razor 1911-style SID 6581 anthem
+/// for the MULTIQUINE (mqc) announcement trailer.
+/// Key hits:
+///  - 0:00.0–0:02.2: C64 CRT boot key-clacks + rising SID arpeggio
+///  - 0:02.2–0:13.0: 142 BPM tracker anthem (pulse lead w/ echo, 50Hz PWM arp, dual-saw bass)
+///  - 0:05.0–0:13.0: K5 pentagram laser edge firing ticks (25 directed edges!)
+///  - 0:13.0–0:15.38: Accelerating LFSR glitch riser + upward sweep
+///  - 0:15.38–0:15.50: Crisp 120ms breath cut (total silence!)
+///  - 0:15.50: MONSTER SUB-DROP (150->30 Hz + octave + C6/G6/C7 chime!)
+///  - 0:15.50–0:21.0: 5x5 matrix cell lock-in chimes
+///  - 0:21.0–0:30.0: Celebratory SID mega-bass outro (<150Hz punchy, soft-clipped, 0 clips!)
+namespace multiquine_trailer
+
+pub const SAMPLE_RATE: u64 = 48000
+pub const DURATION_S: u64 = 30
+pub const TOTAL_FRAMES_AUDIO: u64 = SAMPLE_RATE * DURATION_S
+
+priv fn clamp_i16(x: f64) -> i16 {
+    let scaled = x * 27800.0
+    if (scaled > 32767.0) { 32767 }
+    else if (scaled < -32768.0) { -32768 }
+    else { scaled.to_i64().to_i16() }
+}
+
+priv fn push_i16_le(mut out: std.bytes.Bytes, v: i16) {
+    let u = v.to_i64().to_u64()
+    out.push_byte((u & 255).to_u8())
+    out.push_byte(((u >> 8) & 255).to_u8())
+}
+
+priv fn push_u32_le(mut out: std.bytes.Bytes, v: u64) {
+    out.push_byte((v & 255).to_u8())
+    out.push_byte(((v >> 8) & 255).to_u8())
+    out.push_byte(((v >> 16) & 255).to_u8())
+    out.push_byte(((v >> 24) & 255).to_u8())
+}
+
+priv fn push_u16_le(mut out: std.bytes.Bytes, v: u64) {
+    out.push_byte((v & 255).to_u8())
+    out.push_byte(((v >> 8) & 255).to_u8())
+}
+
+priv fn frac01(x: f64) -> f64 {
+    let k = x.to_i64()
+    let r = x - k.to_f64()
+    if (r < 0.0) { r + 1.0 } else { r }
+}
+
+priv fn note_hz(midi: f64) -> f64 {
+    let p = (midi - 69.0) / 12.0
+    let oct = p.to_i64()
+    let f = p - oct.to_f64()
+    let ln2 = 0.6931471805599453
+    let u = f * ln2
+    let e = 1.0 + u + u * u * 0.5 + u * u * u * 0.1666666667 + u * u * u * u * 0.0416666667 + u * u * u * u * u * 0.0083333333
+    let scale = if (oct >= 0) {
+        let s: f64 = 1.0
+        for _ in 0..oct.to_u64() { s = s * 2.0 }
+        s
+    } else {
+        let s: f64 = 1.0
+        let n = (-oct).to_u64()
+        for _ in 0..n { s = s * 0.5 }
+        s
+    }
+    440.0 * scale * e
+}
+
+/// 8-bar heroic keygen chord progression: Am -> F -> C -> G | Am -> F -> G -> E7
+priv fn chord_notes(bar: u64) -> (f64, f64, f64) {
+    match (bar % 8) {
+        0 => (57.0, 60.0, 64.0), // Am
+        1 => (53.0, 57.0, 60.0), // F
+        2 => (60.0, 64.0, 67.0), // C
+        3 => (55.0, 59.0, 62.0), // G
+        4 => (57.0, 60.0, 64.0), // Am
+        5 => (53.0, 57.0, 60.0), // F
+        6 => (55.0, 59.0, 62.0), // G
+        _ => (52.0, 56.0, 59.0), // E major turnaround
+    }
+}
+
+/// Catchy 64-step Razor 1911 cracktro lead melody (0 = rest).
+priv fn lead_midi(step64: u64) -> f64 {
+    match (step64 % 64) {
+        0 => 69.0, 1 => 0.0, 2 => 72.0, 3 => 76.0, 4 => 76.0, 5 => 74.0, 6 => 72.0, 7 => 71.0,
+        8 => 69.0, 9 => 0.0, 10 => 72.0, 11 => 77.0, 12 => 77.0, 13 => 76.0, 14 => 74.0, 15 => 72.0,
+        16 => 72.0, 17 => 0.0, 18 => 76.0, 19 => 79.0, 20 => 84.0, 21 => 83.0, 22 => 79.0, 23 => 76.0,
+        24 => 74.0, 25 => 0.0, 26 => 79.0, 27 => 78.0, 28 => 79.0, 29 => 0.0, 30 => 74.0, 31 => 71.0,
+        32 => 81.0, 33 => 0.0, 34 => 79.0, 35 => 76.0, 36 => 72.0, 37 => 74.0, 38 => 76.0, 39 => 72.0,
+        40 => 77.0, 41 => 0.0, 42 => 76.0, 43 => 72.0, 44 => 69.0, 45 => 72.0, 46 => 77.0, 47 => 76.0,
+        48 => 79.0, 49 => 76.0, 50 => 79.0, 51 => 83.0, 52 => 81.0, 53 => 79.0, 54 => 76.0, 55 => 74.0,
+        56 => 76.0, 57 => 80.0, 58 => 83.0, 59 => 80.0, 60 => 76.0, 61 => 74.0, 62 => 71.0, _ => 74.0,
+    }
+}
+
+priv fn bass_root(bar: u64) -> f64 {
+    match (bar % 8) {
+        0 => 33.0, // A1 (55 Hz)
+        1 => 29.0, // F1 (43.6 Hz)
+        2 => 36.0, // C2 (65.4 Hz)
+        3 => 31.0, // G1 (49 Hz)
+        4 => 33.0, // A1
+        5 => 29.0, // F1
+        6 => 31.0, // G1
+        _ => 28.0, // E1 (41.2 Hz)
+    }
+}
+
+priv fn lfsr_step(s: u64) -> u64 {
+    let bit = ((s >> 0) ^ (s >> 1) ^ (s >> 3) ^ (s >> 12)) & 1
+    ((s >> 1) | (bit << 22)) & 8388607
+}
+
+priv fn soft_clip(x: f64) -> f64 {
+    let ax = if (x < 0.0) { -x } else { x }
+    let y = x / (1.0 + ax * 0.56)
+    if (y > 0.96) { 0.96 }
+    else if (y < -0.96) { -0.96 }
+    else { y }
+}
+
+/// Renders the full 30-second 48 kHz 16-bit stereo WAV soundtrack.
+pub fn render_wav() -> std.bytes.Bytes {
+    let data_bytes = TOTAL_FRAMES_AUDIO * 4
+    let out = std.bytes.Bytes.with_capacity(44 + data_bytes)
+    out.push_str("RIFF")
+    push_u32_le(mut out, 36 + data_bytes)
+    out.push_str("WAVE")
+    out.push_str("fmt ")
+    push_u32_le(mut out, 16)
+    push_u16_le(mut out, 1)
+    push_u16_le(mut out, 2)
+    push_u32_le(mut out, SAMPLE_RATE)
+    push_u32_le(mut out, SAMPLE_RATE * 4)
+    push_u16_le(mut out, 4)
+    push_u16_le(mut out, 16)
+    out.push_str("data")
+    push_u32_le(mut out, data_bytes)
+
+    let ph_lead: f64 = 0.0
+    let ph_arp: f64 = 0.0
+    let ph_bass: f64 = 0.0
+    let ph_bass2: f64 = 0.0
+    let ph_subbass: f64 = 0.0
+    let ph_glitch: f64 = 0.0
+    let ph_kick: f64 = 0.0
+    let ph_sub: f64 = 0.0
+    let ph_tick: f64 = 0.0
+    let lp_l: f64 = 0.0
+    let lp_r: f64 = 0.0
+    let rng: u64 = 19112525
+    let two_pi: f64 = 6.283185307179586
+    let sr_f = SAMPLE_RATE.to_f64()
+
+    // 142 BPM tracker timing
+    let eighth_rate: f64 = 142.0 * 2.0 / 60.0
+    let sixteenth_rate: f64 = eighth_rate * 2.0
+
+    // Stereo ping-pong echo delay ring buffer (~211 ms)
+    let delay_len: u64 = 10140
+    let delay_l: Vec<f64> = Vec.with_capacity(delay_len)
+    let delay_r: Vec<f64> = Vec.with_capacity(delay_len)
+    for _ in 0..delay_len {
+        delay_l.push(0.0)
+        delay_r.push(0.0)
+    }
+    let d_pos: u64 = 0
+
+    for i in 0..TOTAL_FRAMES_AUDIO {
+        let t = i.to_f64() / sr_f
+        let l: f64 = 0.0
+        let r: f64 = 0.0
+
+        // 0:00–0:02.2: C64 CRT boot key-clacks + rising SID arpeggio
+        if (t < 2.2) {
+            let intro_step = (t * 50.0).to_i64().to_u64()
+            let (c1, c2, c3) = chord_notes(0)
+            let m = match (intro_step % 3) { 0 => c1, 1 => c2, _ => c3 }
+            ph_arp = frac01(ph_arp + note_hz(m) / sr_f)
+            let arp_w = (if (ph_arp < 0.25) { 1.0 } else { -1.0 }) * 0.14 * (t / 2.2)
+            l += arp_w * 0.85
+            r += arp_w * 1.15
+            if (t >= 0.15 && t <= 1.95) {
+                let kt = frac01(t * 14.0)
+                if (kt < 0.07) {
+                    if ((i % 4) == 0) { rng = lfsr_step(rng) }
+                    let n = ((rng & 255).to_f64() / 127.5 - 1.0) * (1.0 - kt / 0.07) * 0.24
+                    l += n * 0.9
+                    r += n * 1.1
+                }
+            }
+        }
+
+        // 0:02.2–0:30.0: Full 142 BPM Razor 1911 4-channel C64 tracker anthem
+        if (t >= 2.2) {
+            let mt = t - 2.2
+            // Exact 120ms breath cut right before the 0:15.5 monster sub-drop!
+            let env_all = if (mt < 0.12) { mt / 0.12 }
+                else if (t >= 15.38 && t < 15.50) { 0.0 }
+                else if (t >= 27.6) { (30.0 - t) / 2.4 }
+                else { 1.0 }
+            let step8 = (mt * eighth_rate).to_i64().to_u64()
+            let step16 = (mt * sixteenth_rate).to_i64().to_u64()
+            let bar = step8 / 8
+            let frac8 = frac01(mt * eighth_rate)
+            let frac16 = frac01(mt * sixteenth_rate)
+            let is_outro = t >= 21.0
+
+            // CH 1: Heroic 25% pulse lead melody with vibrato & ping-pong echo
+            let lead_m = lead_midi(step8)
+            let lead_dry: f64 = 0.0
+            if (lead_m > 0.0 && frac8 < 0.84) {
+                let vib = std.f64.sin(t * 37.7) * 0.22
+                let l_hz = note_hz(lead_m + vib)
+                ph_lead = frac01(ph_lead + l_hz / sr_f)
+                let pw_lead = 0.25 + 0.06 * std.f64.sin(t * 2.5)
+                let l_env = if (frac8 < 0.05) { frac8 / 0.05 } else { 1.0 - frac8 * 0.35 }
+                let l_gain = if (t >= 13.0 && t < 15.38) { 0.20 } else if (is_outro) { 0.27 } else { 0.25 }
+                lead_dry = (if (ph_lead < pw_lead) { 1.0 } else { -1.0 }) * l_env * l_gain
+            }
+            let d_read_l = delay_l[d_pos]
+            let d_read_r = delay_r[d_pos]
+            let new_l = if (t >= 15.38 && t < 15.50) { 0.0 } else { lead_dry + d_read_r * 0.36 }
+            let new_r = if (t >= 15.38 && t < 15.50) { 0.0 } else { lead_dry * 0.65 + d_read_l * 0.32 }
+            delay_l.items.set(d_pos, new_l)
+            delay_r.items.set(d_pos, new_r)
+            d_pos += 1
+            if (d_pos >= delay_len) { d_pos = 0 }
+            l += (lead_dry + d_read_l * 0.38) * env_all
+            r += (lead_dry + d_read_r * 0.38) * env_all
+
+            // CH 2: 50 Hz rapid-fire C64 SID chord arpeggiator with PWM sweep
+            let arp50 = (mt * 50.0).to_i64().to_u64()
+            let (c1, c2, c3) = chord_notes(bar)
+            let am = match (arp50 % 3) { 0 => c1, 1 => c2, _ => c3 }
+            ph_arp = frac01(ph_arp + note_hz(am) / sr_f)
+            let pw_arp = 0.5 + 0.34 * std.f64.sin(t * 1.9)
+            let arp_raw = (if (ph_arp < pw_arp) { 1.0 } else { -1.0 }) * 0.13
+            l += arp_raw * 0.85 * env_all
+            r += arp_raw * 1.15 * env_all
+
+            // CH 3: Punchy SID mega-bass (<150 Hz warmth, extra boost in outro 21..30s!)
+            let b_root = bass_root(bar)
+            let b_oct = if ((step16 % 4) == 2 || (step16 % 4) == 3) { 12.0 } else { 0.0 }
+            let b_hz = note_hz(b_root + b_oct)
+            ph_bass = frac01(ph_bass + b_hz / sr_f)
+            ph_bass2 = frac01(ph_bass2 + (b_hz * 1.007) / sr_f)
+            let b_gate = 1.0 - frac16 * 0.38
+            let saw_gain = if (is_outro) { 0.31 } else { 0.25 }
+            let bass_w = ((ph_bass * 2.0 - 1.0) + (ph_bass2 * 2.0 - 1.0)) * saw_gain * b_gate
+            l += bass_w * env_all
+            r += bass_w * env_all
+
+            // Pure sub-bass sine fundamental (41–65 Hz) + 2nd harmonic warmth (82–130 Hz)
+            ph_subbass = frac01(ph_subbass + note_hz(b_root) / sr_f)
+            let sub_gate = 0.78 + 0.22 * (1.0 - frac8)
+            let sub_gain = if (is_outro) { 0.64 } else { 0.48 }
+            let sub_w = (std.f64.sin(ph_subbass * two_pi) * sub_gain + std.f64.sin(ph_subbass * 2.0 * two_pi) * 0.14) * sub_gate
+            l += sub_w * env_all
+            r += sub_w * env_all
+
+            // CH 4: Tracker drums — punchy 808 kick (175->34 Hz), LFSR snare on 2&4, crisp hats
+            let s16_in_bar = step16 % 16
+            if ((s16_in_bar % 4) == 0 && frac16 < 0.94) {
+                let k_env = 1.0 - frac16 / 0.94
+                let k_hz = 34.0 + 141.0 * k_env * k_env
+                ph_kick = frac01(ph_kick + k_hz / sr_f)
+                let k_gain = if (is_outro) { 0.86 } else { 0.76 }
+                let kick = std.f64.sin(ph_kick * two_pi) * k_env * k_gain
+                l += kick * env_all
+                r += kick * env_all
+            }
+            if ((s16_in_bar == 4 || s16_in_bar == 12) && frac16 < 0.88) {
+                if ((i % 2) == 0) { rng = lfsr_step(rng) }
+                let s_env = 1.0 - frac16 / 0.88
+                let snare = ((rng & 255).to_f64() / 127.5 - 1.0) * s_env * s_env * 0.24
+                l += snare * env_all
+                r += snare * env_all
+            }
+            if (frac16 < 0.28) {
+                rng = lfsr_step(rng)
+                let h_env = 1.0 - frac16 / 0.28
+                let hh_gain = if ((s16_in_bar % 2) == 1) { 0.08 } else { 0.04 }
+                let hh = ((rng & 255).to_f64() / 127.5 - 1.0) * h_env * hh_gain
+                l += hh * env_all
+                r += hh * env_all
+            }
+        }
+
+        // 0:05–0:13: K5 pentagram 25 directed laser edge firing pings!
+        if (t >= 5.0 && t < 13.0) {
+            let u = (t - 5.0) / 8.0
+            let edge_rate = 3.2 + u * 3.5
+            let kt = frac01((t - 5.0) * edge_rate)
+            if (kt < 0.14) {
+                let p_hz = 620.0 + u * 1100.0
+                ph_tick = frac01(ph_tick + p_hz / sr_f)
+                let tg = (1.0 - kt / 0.14) * 0.09
+                let w = std.f64.sin(ph_tick * two_pi) * tg
+                l += w * (0.7 + 0.4 * std.f64.sin(t * 9.0))
+                r += w * (0.7 - 0.4 * std.f64.sin(t * 9.0))
+            }
+        }
+
+        // 0:13.0–0:15.38: GLITCH RISER — stutter-gated LFSR bit-glitch + upward sweep!
+        if (t >= 13.0 && t < 15.38) {
+            let gu = (t - 13.0) / 2.38
+            let stutter_hz = 7.0 + gu * gu * 38.0
+            let gs = frac01((t - 13.0) * stutter_hz)
+            let gate = if (gs < 0.58) { 1.0 } else { 0.10 }
+            let sweep_hz = 220.0 + gu * gu * 2200.0
+            ph_glitch = frac01(ph_glitch + sweep_hz / sr_f)
+            let pw = 0.22 + 0.26 * gu
+            let pulse = (if (ph_glitch < pw) { 1.0 } else { -1.0 }) * 0.24 * (0.35 + 0.65 * gu) * gate
+            if ((i % 3) == 0) { rng = lfsr_step(rng) }
+            let bit_n = ((rng & 255).to_f64() / 127.5 - 1.0) * 0.22 * gu * gu * gate
+            let pan = 0.5 + 0.5 * std.f64.sin(t * 26.0)
+            l += (pulse + bit_n) * (0.55 + 0.55 * pan)
+            r += (pulse + bit_n) * (0.55 + 0.55 * (1.0 - pan))
+        }
+
+        // 0:15.5: MONSTER SUB-DROP + OCTAVE HARMONIC + C6/G6/C7 CHIME!
+        if (t >= 15.50 && t < 18.60) {
+            let dt = t - 15.50
+            let env = 1.0 - dt / 3.10
+            let env2 = env * env
+            let env4 = env2 * env2
+            let sub_hz = 30.0 + 135.0 * env4
+            ph_sub = frac01(ph_sub + sub_hz / sr_f)
+            let boom = (std.f64.sin(ph_sub * two_pi) * 0.88 + std.f64.sin(ph_sub * 2.0 * two_pi) * 0.26) * env2
+            l += boom
+            r += boom
+            if (dt < 1.35) {
+                let ce = 1.0 - dt / 1.35
+                let c_env = ce * ce
+                let chime = (std.f64.sin(dt * 1046.5 * two_pi) + 0.58 * std.f64.sin(dt * 1568.0 * two_pi) + 0.38 * std.f64.sin(dt * 2093.0 * two_pi)) * c_env * 0.16
+                l += chime
+                r += chime
+            }
+        }
+
+        // 0:15.65–0:19.0: 5x5 Matrix cell lock-in pings
+        if (t >= 15.65 && t < 19.0) {
+            let mu = (t - 15.65) / 3.35
+            let kt = frac01((t - 15.65) * 7.5)
+            if (kt < 0.18) {
+                let p_hz = 880.0 + mu * 880.0
+                ph_tick = frac01(ph_tick + p_hz / sr_f)
+                let tg = (1.0 - kt / 0.18) * 0.08
+                let w = std.f64.sin(ph_tick * two_pi) * tg
+                l += w
+                r += w
+            }
+        }
+
+        // Zero output strictly during the 120ms breath cut!
+        if (t >= 15.38 && t < 15.50) {
+            lp_l = 0.0
+            lp_r = 0.0
+            push_i16_le(mut out, 0)
+            push_i16_le(mut out, 0)
+        } else {
+            // Warm SID-style low-pass filter (slightly warmer during mega-bass outro)
+            let cutoff = if (t >= 13.0 && t < 15.38) { 0.72 }
+                else if (t >= 21.0) { 0.44 }
+                else { 0.54 }
+            lp_l = lp_l + (l - lp_l) * cutoff
+            lp_r = lp_r + (r - lp_r) * cutoff
+            push_i16_le(mut out, clamp_i16(soft_clip(lp_l)))
+            push_i16_le(mut out, clamp_i16(soft_clip(lp_r)))
+        }
+    }
+    out
+}

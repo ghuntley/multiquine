@@ -1,0 +1,21 @@
+# Declarative Multiquine Language Spec (.mq) — Pyon (via /tools/lanefourteen/pyon.py)
+id            = "pyon"
+name          = "Pyon"
+ext           = ".pyon"
+guest         = "python"
+args          = ["-B", "/tools/lanefourteen/pyon.py"]
+selector_mode = "stdin"
+category      = "extended_hosted"
+notes         = "Blood Ouroboros hosted file-arg language (stdin selector, defaults to self)"
+prefix        = "P=\""
+suffix        = "\"\n"
+trailing_nl   = true
+body <<<MQ
+import sys
+t=sys.stdin.readline().strip() or "{{SELF}}"
+for e in P.split(","):
+  i,p,s,b=e.split(":")
+  if i==t:
+    sys.stdout.buffer.write(bytes.fromhex(p)+P.encode()+bytes.fromhex(s)+bytes.fromhex(b))
+    break
+MQ

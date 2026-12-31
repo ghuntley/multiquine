@@ -1,0 +1,20 @@
+# Declarative Multiquine Language Spec (.mq) — QuickJS ES2023
+id            = "js"
+name          = "JavaScript (QuickJS)"
+ext           = ".js"
+guest         = "qjs"
+args          = ["--std"]
+selector_mode = "argv"
+category      = "core"
+notes         = "Standalone QuickJS WASI runtime (scriptArgs[1], defaults to self)"
+prefix        = "const P=\""
+suffix        = "\";\n"
+trailing_nl   = true
+body <<<MQ
+const t=(typeof scriptArgs!=="undefined"&&scriptArgs[1])?scriptArgs[1]:"{{SELF}}";
+const h=s=>{let r="";for(let i=0;i<s.length;i+=2)r+=String.fromCharCode(parseInt(s.slice(i,i+2),16));return r;};
+for(const e of P.split(",")){
+  const[id,p,s,b]=e.split(":");
+  if(id===t){std.out.puts(h(p)+P+h(s)+h(b));break;}
+}
+MQ

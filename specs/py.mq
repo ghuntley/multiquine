@@ -1,0 +1,21 @@
+# Declarative Multiquine Language Spec (.mq) — CPython WASI
+id            = "py"
+name          = "Python (CPython)"
+ext           = ".py"
+guest         = "python"
+args          = ["-B"]
+selector_mode = "argv"
+category      = "core"
+notes         = "Standalone CPython WASI runtime (sys.argv[1], defaults to self)"
+prefix        = "P=\""
+suffix        = "\"\n"
+trailing_nl   = true
+body <<<MQ
+import sys
+t=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] else "{{SELF}}"
+for e in P.split(","):
+  i,p,s,b=e.split(":")
+  if i==t:
+    sys.stdout.buffer.write(bytes.fromhex(p)+P.encode()+bytes.fromhex(s)+bytes.fromhex(b))
+    break
+MQ

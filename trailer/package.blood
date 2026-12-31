@@ -1,0 +1,5 @@
+Package {
+    name: "multiquine_trailer"
+    version: "1.0.0"
+    entry: "multiquine_trailer.main"
+}

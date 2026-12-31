@@ -1,0 +1,1822 @@
+{
+  "allPassed": true,
+  "wasmerVersion": "7.6.0",
+  "elapsedSeconds": 2.81,
+  "counts": {
+    "languages": 5,
+    "selfQuines": 5,
+    "selfQuinesPassed": 5,
+    "directEdges": 25,
+    "directEdgesPassed": 25,
+    "oracleChecks": 125,
+    "oraclePassed": 125,
+    "eulerianEdges": 25,
+    "eulerianPassed": 25
+  },
+  "eulerianTour": [
+    "lua",
+    "js",
+    "lua",
+    "rb",
+    "lua",
+    "php",
+    "lua",
+    "py",
+    "js",
+    "rb",
+    "js",
+    "php",
+    "js",
+    "js",
+    "py",
+    "rb",
+    "php",
+    "rb",
+    "rb",
+    "py",
+    "php",
+    "php",
+    "py",
+    "py",
+    "lua",
+    "lua"
+  ],
+  "selfChecks": [
+    {
+      "lang": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 16.67,
+      "stderr": ""
+    },
+    {
+      "lang": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 25.34,
+      "stderr": ""
+    },
+    {
+      "lang": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 73.31,
+      "stderr": ""
+    },
+    {
+      "lang": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 65.17,
+      "stderr": ""
+    },
+    {
+      "lang": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 111.72,
+      "stderr": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "lua",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 21.2,
+      "stderr": ""
+    },
+    {
+      "from": "lua",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 18.45,
+      "stderr": ""
+    },
+    {
+      "from": "lua",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 20.99,
+      "stderr": ""
+    },
+    {
+      "from": "lua",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 17.02,
+      "stderr": ""
+    },
+    {
+      "from": "lua",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 20.08,
+      "stderr": ""
+    },
+    {
+      "from": "js",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 29.48,
+      "stderr": ""
+    },
+    {
+      "from": "js",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 28.12,
+      "stderr": ""
+    },
+    {
+      "from": "js",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 27.88,
+      "stderr": ""
+    },
+    {
+      "from": "js",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 26.09,
+      "stderr": ""
+    },
+    {
+      "from": "js",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 27.03,
+      "stderr": ""
+    },
+    {
+      "from": "rb",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 81.16,
+      "stderr": ""
+    },
+    {
+      "from": "rb",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 80.74,
+      "stderr": ""
+    },
+    {
+      "from": "rb",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 79.13,
+      "stderr": ""
+    },
+    {
+      "from": "rb",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 80.46,
+      "stderr": ""
+    },
+    {
+      "from": "rb",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 80.81,
+      "stderr": ""
+    },
+    {
+      "from": "php",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 70.67,
+      "stderr": ""
+    },
+    {
+      "from": "php",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 71.99,
+      "stderr": ""
+    },
+    {
+      "from": "php",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 73.48,
+      "stderr": ""
+    },
+    {
+      "from": "php",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 70.84,
+      "stderr": ""
+    },
+    {
+      "from": "php",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 69.68,
+      "stderr": ""
+    },
+    {
+      "from": "py",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "expectedSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "actualSha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 119.02,
+      "stderr": ""
+    },
+    {
+      "from": "py",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "expectedSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "actualSha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 119.57,
+      "stderr": ""
+    },
+    {
+      "from": "py",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "expectedSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "actualSha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 119.02,
+      "stderr": ""
+    },
+    {
+      "from": "py",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "expectedSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "actualSha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 121.7,
+      "stderr": ""
+    },
+    {
+      "from": "py",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "expectedSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "actualSha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 118.73,
+      "stderr": ""
+    }
+  ],
+  "oracleChecks": [
+    {
+      "origin": "lua",
+      "oracle": "lua",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 18.86,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "lua",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 19.48,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "lua",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 20.19,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "lua",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 24.95,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "lua",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 20.73,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "js",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 28.47,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "js",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 28.82,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "js",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 28.05,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "js",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 27.6,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "js",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 27.8,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "rb",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 79.66,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "rb",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 80.55,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "rb",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 79.89,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "rb",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 79.84,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "rb",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 78.37,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "php",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 71.38,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "php",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 71.2,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "php",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 70.96,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "php",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 72.04,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "php",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 69.35,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "py",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 119.82,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "py",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 121.31,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "py",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 122.7,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "py",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 122.75,
+      "stderr": ""
+    },
+    {
+      "origin": "lua",
+      "oracle": "py",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 123.59,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "lua",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 17.81,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "lua",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 17.78,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "lua",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 17.8,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "lua",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 20.91,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "lua",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 18.43,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "js",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 27.13,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "js",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 29.0,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "js",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 29.62,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "js",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 29.95,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "js",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 30.03,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "rb",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 81.3,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "rb",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 83.21,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "rb",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 84.84,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "rb",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 82.01,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "rb",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 81.49,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "php",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 73.16,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "php",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 71.26,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "php",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 71.19,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "php",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 72.58,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "php",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 72.46,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "py",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 123.71,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "py",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 121.74,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "py",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 125.19,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "py",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 128.28,
+      "stderr": ""
+    },
+    {
+      "origin": "js",
+      "oracle": "py",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 125.67,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "lua",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 18.65,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "lua",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 17.79,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "lua",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 19.31,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "lua",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 19.26,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "lua",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 19.36,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "js",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 29.31,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "js",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 28.81,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "js",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 28.8,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "js",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 29.98,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "js",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 29.45,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "rb",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 80.33,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "rb",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 78.51,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "rb",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 80.09,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "rb",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 80.68,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "rb",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 80.01,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "php",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 71.95,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "php",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 69.8,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "php",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 71.12,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "php",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 72.0,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "php",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 72.11,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "py",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 123.48,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "py",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 123.56,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "py",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 126.13,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "py",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 128.15,
+      "stderr": ""
+    },
+    {
+      "origin": "rb",
+      "oracle": "py",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 123.38,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "lua",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 18.76,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "lua",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 18.1,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "lua",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 18.38,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "lua",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 18.53,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "lua",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 18.64,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "js",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 29.22,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "js",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 29.84,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "js",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 27.83,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "js",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 29.55,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "js",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 29.46,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "rb",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 82.73,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "rb",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 81.49,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "rb",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 81.9,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "rb",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 83.79,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "rb",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 82.81,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "php",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 71.67,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "php",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 72.76,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "php",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 71.63,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "php",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 73.0,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "php",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 71.76,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "py",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 120.34,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "py",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 120.22,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "py",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 124.49,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "py",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 122.69,
+      "stderr": ""
+    },
+    {
+      "origin": "php",
+      "oracle": "py",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 122.69,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "lua",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 17.56,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "lua",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 18.73,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "lua",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 18.22,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "lua",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 19.53,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "lua",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 18.11,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "js",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 28.58,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "js",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 27.88,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "js",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 29.31,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "js",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 29.05,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "js",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 30.04,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "rb",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 81.74,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "rb",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 84.77,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "rb",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 82.8,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "rb",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 84.34,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "rb",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 83.18,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "php",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 71.98,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "php",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 70.52,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "php",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 72.25,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "php",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 71.64,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "php",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 73.48,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "py",
+      "target": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 122.43,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "py",
+      "target": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 122.14,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "py",
+      "target": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 123.54,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "py",
+      "target": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 122.47,
+      "stderr": ""
+    },
+    {
+      "origin": "py",
+      "oracle": "py",
+      "target": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 125.58,
+      "stderr": ""
+    }
+  ],
+  "eulerianSteps": [
+    {
+      "step": 1,
+      "from": "lua",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 17.34
+    },
+    {
+      "step": 2,
+      "from": "js",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 26.02
+    },
+    {
+      "step": 3,
+      "from": "lua",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 17.9
+    },
+    {
+      "step": 4,
+      "from": "rb",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 74.91
+    },
+    {
+      "step": 5,
+      "from": "lua",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 16.3
+    },
+    {
+      "step": 6,
+      "from": "php",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 65.36
+    },
+    {
+      "step": 7,
+      "from": "lua",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 16.78
+    },
+    {
+      "step": 8,
+      "from": "py",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 109.65
+    },
+    {
+      "step": 9,
+      "from": "js",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 25.48
+    },
+    {
+      "step": 10,
+      "from": "rb",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 71.06
+    },
+    {
+      "step": 11,
+      "from": "js",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 24.4
+    },
+    {
+      "step": 12,
+      "from": "php",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 61.22
+    },
+    {
+      "step": 13,
+      "from": "js",
+      "to": "js",
+      "ok": true,
+      "bytes": 2811,
+      "sha256": "2566e922e67018ced4b22f41973f06791a91ccc84b1b4c035cb8c8664bf4937d",
+      "elapsedMs": 23.68
+    },
+    {
+      "step": 14,
+      "from": "js",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 23.46
+    },
+    {
+      "step": 15,
+      "from": "py",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 99.46
+    },
+    {
+      "step": 16,
+      "from": "rb",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 66.0
+    },
+    {
+      "step": 17,
+      "from": "php",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 58.96
+    },
+    {
+      "step": 18,
+      "from": "rb",
+      "to": "rb",
+      "ok": true,
+      "bytes": 2685,
+      "sha256": "fa557a89b8091960b2d1933d6ed6a5b660fd2878d74ec7068fc570de2e9599ec",
+      "elapsedMs": 65.22
+    },
+    {
+      "step": 19,
+      "from": "rb",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 65.95
+    },
+    {
+      "step": 20,
+      "from": "py",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 101.15
+    },
+    {
+      "step": 21,
+      "from": "php",
+      "to": "php",
+      "ok": true,
+      "bytes": 2697,
+      "sha256": "5d5a514e7f86290c8564a049953979a35583c5d32cb359b5f2823d53fcd9e2de",
+      "elapsedMs": 58.44
+    },
+    {
+      "step": 22,
+      "from": "php",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 59.0
+    },
+    {
+      "step": 23,
+      "from": "py",
+      "to": "py",
+      "ok": true,
+      "bytes": 2726,
+      "sha256": "f916318eb51ef2dcb56d4bb06835168880d9cf92bdf7a9b6a74d7c519ad8e655",
+      "elapsedMs": 101.47
+    },
+    {
+      "step": 24,
+      "from": "py",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 99.52
+    },
+    {
+      "step": 25,
+      "from": "lua",
+      "to": "lua",
+      "ok": true,
+      "bytes": 2777,
+      "sha256": "a832f5466a1937d3495788afb82a1484d39f49349195b62bdf9c8b1f2cdae32c",
+      "elapsedMs": 15.07
+    }
+  ]
+}

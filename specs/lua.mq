@@ -1,0 +1,19 @@
+# Declarative Multiquine Language Spec (.mq) — Lua 5.4.8
+id            = "lua"
+name          = "Lua 5.4.8"
+ext           = ".lua"
+guest         = "lua"
+args          = []
+selector_mode = "argv"
+category      = "core"
+notes         = "Standalone Lua 5.4.8 WASI runtime (arg[1], defaults to self)"
+prefix        = "local P=\""
+suffix        = "\"\n"
+trailing_nl   = true
+body <<<MQ
+local t=(arg[1] and arg[1]~="") and arg[1] or "{{SELF}}"
+local function h(s) return (s:gsub("..",function(x) return string.char(tonumber(x,16)) end)) end
+for id,p,s,b in P:gmatch("([^:,]+):([^:,]*):([^:,]*):([^:,]*)") do
+  if id==t then io.write(h(p),P,h(s),h(b)) break end
+end
+MQ

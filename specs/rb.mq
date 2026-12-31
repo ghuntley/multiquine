@@ -1,0 +1,22 @@
+# Declarative Multiquine Language Spec (.mq) — Ruby 3.2.2
+id            = "rb"
+name          = "Ruby 3.2.2"
+ext           = ".rb"
+guest         = "ruby"
+args          = ["--disable-gems"]
+selector_mode = "argv"
+category      = "core"
+notes         = "Standalone Ruby 3.2.2 WASI runtime (ARGV[0], defaults to self)"
+prefix        = "P=\""
+suffix        = "\"\n"
+trailing_nl   = true
+body <<<MQ
+t=(ARGV[0]&&ARGV[0]!="")?ARGV[0]:"{{SELF}}"
+P.split(",").each do |e|
+  id,p,s,b=e.split(":",-1)
+  if id==t
+    $stdout.write([p].pack("H*")+P+[s].pack("H*")+[b].pack("H*"))
+    break
+  end
+end
+MQ

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+trailer/out/frames.rgb
+web/runtimes/
+*.log

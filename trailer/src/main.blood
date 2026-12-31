@@ -1,0 +1,63 @@
+/// Generates the 30-second Razor 1911-style C64 demoscene trailer for MULTIQUINE (mqc)
+/// (raw 320x200 RGB24 @ 60 FPS + 48 kHz stereo SID WAV) in pure Blood 0.0.24.
+namespace multiquine_trailer
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let langs: Vec<str> = []
+        let lang_res: Option<str> = try std.sys.Fs.read_text("../dist/languages.txt")
+        match lang_res {
+            Some(text) => {
+                for line in text.lines() {
+                    let t = line.trim()
+                    if (!t.is_empty()) {
+                        langs.push(t.clone())
+                    }
+                }
+            }
+            None => {}
+        }
+        if (langs.len() <= 5) {
+            std.sys.Stdio.write_out("Using 5 core K5 languages + 9,502 CORPUS showcase\n")?
+        } else {
+            std.sys.Stdio.write_out("Loaded ${langs.len()} Tier A languages from ../dist/languages.txt\n")?
+        }
+        std.sys.Fs.make_dir_all("out")?
+
+        std.sys.Stdio.write_out("Synthesizing 30s 48kHz Razor 1911 SID soundtrack...\n")?
+        let wav = render_wav()
+        let audio_fd = std.sys.Fs.open("out/audio.wav", .ReadWriteCreateTrunc)?
+        let wr_a = try std.sys.Fs.write_all(audio_fd, wav.view_of())
+        std.sys.Fs.close(move audio_fd)?
+        wr_a?
+        std.sys.Stdio.write_out("Wrote out/audio.wav (${wav.len()} bytes)\n")?
+
+        std.sys.Stdio.write_out("Precomputing 3D polar warp tunnel & sin LUTs...\n")?
+        let eng = demo3d_new()
+
+        std.sys.Stdio.write_out("Rendering $TOTAL_VIDEO_FRAMES 3D demoscene frames (320x200 @ 60fps)...\n")?
+        let fd = std.sys.Fs.open("out/frames.rgb", .ReadWriteCreateTrunc)?
+        let write_ok: bool = true
+        for f in 0..TOTAL_VIDEO_FRAMES {
+            if (write_ok) {
+                render_3d_frame(mut eng, f, langs.view_of())
+                let r = try std.sys.Fs.write_all(fd, eng.buf.view_of())
+                if (r.is_err()) {
+                    write_ok = false
+                }
+            }
+        }
+        std.sys.Fs.close(move fd)?
+        if (!write_ok) {
+            std.sys.Stdio.write_out("ERROR writing out/frames.rgb\n")?
+            return 1
+        }
+        std.sys.Stdio.write_out("DONE! Wrote out/frames.rgb\n")?
+        0
+    }
+}
+
+test "format commas" {
+    assert format_u64_commas(25) == "25"
+    assert format_u64_commas(9502) == "9,502"
+}
