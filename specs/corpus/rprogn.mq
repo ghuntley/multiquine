@@ -1,0 +1,16 @@
+# Declarative Multiquine Language Spec (.mq) — RProgn
+id            = "rprogn"
+name          = "RProgn"
+ext           = ".rprogn"
+guest         = "lua"
+args          = ["/tools/teamluas/rprogn.lua", "0"]
+selector_mode = "argv"
+stdin_program = true
+category      = "corpus_hosted"
+notes         = "Lua-hosted RProgn RPN language (/tools/teamluas/rprogn.lua); stdin program + arg[2] selector (dummy '0' occupies arg[1]), defaults to self"
+prefix        = "'"
+suffix        = "' 'PP' asoc "
+trailing_nl   = true
+body <<<MQ
+] truthy not if [ '{{SELF}}' end 'TT' asoc PP len 'NN' asoc 1 'II' asoc II NN <= while II 'CC' asoc CC NN <= ] if [ PP CC CC sub ',' != end while CC 1 + 'CC' asoc CC NN <= ] if [ PP CC CC sub ',' != end end PP II CC 1 - sub 'RR' asoc RR len 'RL' asoc 0 'P1' asoc 0 'P2' asoc 0 'P3' asoc 1 'KK' asoc KK RL <= while RR KK KK sub ':' == if P1 0 == if KK 'P1' asoc else P2 0 == if KK 'P2' asoc else KK 'P3' asoc end end end KK 1 + 'KK' asoc KK RL <= end RR 1 P1 1 - sub TT == if RR P1 1 + P2 1 - sub 'HX' asoc 1 'JJ' asoc HX len 'MM' asoc JJ MM <= while HX JJ JJ sub byte 48 - ] 9 > if 39 - end 16 * HX JJ 1 + ] sub byte 48 - ] 9 > if 39 - end + char w JJ 2 + 'JJ' asoc JJ MM <= end PP w RR P2 1 + P3 1 - sub 'HX' asoc 1 'JJ' asoc HX len 'MM' asoc JJ MM <= while HX JJ JJ sub byte 48 - ] 9 > if 39 - end 16 * HX JJ 1 + ] sub byte 48 - ] 9 > if 39 - end + char w JJ 2 + 'JJ' asoc JJ MM <= end RR P3 1 + RL sub 'HX' asoc 1 'JJ' asoc HX len 'MM' asoc JJ MM <= while HX JJ JJ sub byte 48 - ] 9 > if 39 - end 16 * HX JJ 1 + ] sub byte 48 - ] 9 > if 39 - end + char w JJ 2 + 'JJ' asoc JJ MM <= end end CC 1 + 'II' asoc II NN <= end
+MQ

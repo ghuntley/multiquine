@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ID_RE = re.compile(r"^[0-9a-z]+$")
-VALID_SELECTOR_MODES = {"argv", "stdin"}
+VALID_SELECTOR_MODES = {"argv", "stdin", "env"}
 BLOCK_START_RE = re.compile(r"^([a-z_][a-z0-9_]*)\s*<<<([A-Za-z0-9_]+)\s*$")
 KV_RE = re.compile(r"^([a-z_][a-z0-9_]*)\s*=\s*(.*)$")
 

@@ -1,0 +1,27 @@
+# Declarative Multiquine Language Spec (.mq) — Janet WASI
+id            = "janet"
+name          = "Janet"
+ext           = ".janet"
+guest         = "janet"
+args          = []
+selector_mode = "env"
+env_var       = "TARGET"
+stdin_program = true
+category      = "standalone"
+notes         = "Standalone Janet WASI runtime (stdin program + os/getenv TARGET, defaults to self)"
+prefix        = "(def P \""
+suffix        = "\")\n"
+trailing_nl   = true
+body <<<MQ
+(def t (let [v (os/getenv "TARGET")] (if (and v (> (length v) 0)) v "{{SELF}}")))
+(defn h [s]
+  (let [buf @""]
+    (loop [i :range [0 (length s) 2]]
+      (buffer/push-byte buf (scan-number (string "0x" (string/slice s i (+ i 2))))))
+    buf))
+(each e (string/split "," P)
+  (let [[id p s b] (string/split ":" e)]
+    (when (= id t)
+      (prin (h p) P (h s) (h b))
+      (break))))
+MQ

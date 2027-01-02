@@ -52,26 +52,36 @@ def run_program(
         prog_path = Path(td) / f"prog{spec.ext}"
         prog_path.write_bytes(program_bytes)
 
+        stdin_program = bool(spec.extra.get("stdin_program", False))
         cmd = [
             str(wasmer_bin),
             "run",
-            "--volume",
-            f"{td}:{td}",
         ]
+        if selector is not None and spec.selector_mode == "env":
+            if len(selector) > 20:
+                raise ValueError(f"Selector too long ({len(selector)} > 20 chars): {selector!r}")
+            env_key = str(spec.extra.get("env_var", "TARGET"))
+            cmd.extend(["--env", f"{env_key}={selector}"])
+        if not stdin_program:
+            cmd.extend(["--volume", f"{td}:{td}"])
         if any("/tools/" in a for a in spec.args):
             cmd.extend(["--volume", f"{tools_dir}:/tools"])
-        cmd.extend([
-            str(wasm_path),
-            "--",
-            *spec.args,
-            str(prog_path),
-        ])
-        stdin_bytes = b""
+        cmd.append(str(wasm_path))
+        if spec.args or not stdin_program:
+            cmd.append("--")
+            cmd.extend(spec.args)
+            if not stdin_program:
+                cmd.append(str(prog_path))
+        stdin_bytes = program_bytes if stdin_program else b""
         if selector is not None:
             if spec.selector_mode == "argv":
                 cmd.append(selector)
             elif spec.selector_mode == "stdin":
+                if stdin_program:
+                    raise ValueError("Cannot use selector_mode='stdin' together with stdin_program=true")
                 stdin_bytes = (selector + "\n").encode("utf-8")
+            elif spec.selector_mode == "env":
+                pass  # already passed via --env above
             else:
                 raise ValueError(f"Unknown selector_mode: {spec.selector_mode!r}")
         elif spec.selector_mode == "stdin":

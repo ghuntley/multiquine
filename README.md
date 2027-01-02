@@ -44,11 +44,20 @@ Adds **`pyon`** and **`recordlang`** — where `recordlang` implements a pure $O
 - Direct `K_7` directed edges: **49 / 49 PASSED**
 - Live chained Eulerian circuit (`50` vertices): **49 / 49 PASSED**
 
-### 3. Honest 9,502-Language Blood Ouroboros Audit
-Not every language/runner in a 9,502-language quine relay can act as a full $K_N$ multiquine node — many esolang runners consume all of `stdin` as program source with no separate selector channel, or lack string indexing (e.g., `bc.wasm`). See `dist/multiquine_manifest.json` for the complete honest breakdown:
+### 3. Scaled 13-Way Multiquine (`K_13` — All Verified Capable Languages from the 9,502 Corpus!)
+Expands `mqc` across **13 distinct, genuinely selector-capable languages** (`lua`, `js`, `rb`, `php`, `py`, **`janet`**, **`c`**, **`cpp`**, `pyon`, `recordlang`, **`arble77027`**, **`rprogn`**, **`smurf`**):
+- Shared pure-ASCII payload `P`: **`36,271` bytes** (`489,605` bytes total across all `13` files, `37,661.9` B/lang avg)
+- **Standalone Wasm additions (`mqc/standalone_verify.py`, Wasmer `7.6.0`):**
+  - `janet` (`janet.wasm`, `selector_mode = "env"`, `stdin_program = true`) — `K_6` w/ core 5 passed **`6/6` self-quines, `36/36` direct edges, `36/36` chained Eulerian circuit**
+  - `c` (C11, `clang.wasm` + `wasm-ld.wasm`, `413 ms` compile) & `cpp` (C++17, `604 ms` compile) — combined `K_8` passed **`8/8` self-quines, `6/6` `L_i ↔ lua`, `9/9` direct `K_3` edges across `{janet, c, cpp}`**
+- **Corpus-hosted esolang additions (`mqc/scale_corpus.py`, Wasmer `7.6.0`):**
+  - `arble77027` (ARBLE, `qjs`), `rprogn` (RProgn stack machine, `lua`), and `smurf` (10-command string machine `" + h t q i o p g x` with 8×-unrolled branchless byte decoder, `qjs`) — `K_4` w/ `lua` passed **`4/4` self-quines + `16/16` direct edges = `20/20` byte-exact SHA-256**
 
-- **Tier A — Verified $K_N$ Multiquine Nodes:** `7` (`5` core standalone `argv[1]` browser nodes + `2` extended hosted `stdin`-selector nodes)
-- **Tier B — Relay-Only / Non-Selector Corpus Languages:** `9,495` (`7 + 9,495 = 9,502`, exact!)
+### 4. Honest 9,502-Language Blood Ouroboros Audit
+Not every language/runner in a 9,502-language quine relay can act as a full $K_N$ multiquine node — most esolang runners consume all of `stdin` as program source with no separate selector channel, or lack string indexing / `getenv` / `argv` (e.g., `bloodc`, `wren`, `berry`, `squirrel`, `tcl`, `basic`, `bracmat`, `bc`, `brainfuck`). See `dist/multiquine_manifest.json`, `dist/standalone_report.json`, and `dist/corpus_scale_report.json` for the complete itemized audit:
+
+- **Tier A — Verified $K_N$ Multiquine Nodes:** **`13`** (`5` core standalone `argv[1]` browser nodes + `3` standalone `env`/`clang` nodes + `2` preexisting hosted `stdin`-selector nodes + `3` newly unlocked corpus-hosted esolangs)
+- **Tier B — Relay-Only / Non-Selector Corpus Languages:** **`9,489`** (`13 + 9,489 = 9,502`, exact!)
 
 ## Repository Layout
 

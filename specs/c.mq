@@ -1,0 +1,37 @@
+# Declarative Multiquine Language Spec (.mq) — C11 (Clang + wasm-ld WASI)
+id            = "c"
+name          = "C (C11 / Clang WASI)"
+ext           = ".c"
+guest         = "clang"
+args          = []
+selector_mode = "argv"
+category      = "standalone"
+notes         = "Compiled offline to WASI via clang.wasm + wasm-ld.wasm + sysroot (argv[1] or TARGET env, defaults to self)"
+prefix        = "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const char P[]=\""
+suffix        = "\";\n"
+trailing_nl   = true
+body <<<MQ
+static int hv(int c){return c<='9'?c-'0':c-'a'+10;}
+static void ph(const char*s,size_t n){for(size_t i=0;i+1<n;i+=2)putchar((hv(s[i])<<4)|hv(s[i+1]));}
+int main(int argc,char**argv){
+  const char*t=(argc>1&&argv[1][0])?argv[1]:getenv("TARGET");
+  if(!t||!t[0])t="{{SELF}}";
+  size_t tl=strlen(t);
+  const char*q=P;
+  while(*q){
+    const char*c1=strchr(q,':');if(!c1)break;
+    const char*c2=strchr(c1+1,':');if(!c2)break;
+    const char*c3=strchr(c2+1,':');if(!c3)break;
+    const char*end=strchr(c3+1,',');if(!end)end=q+strlen(q);
+    if((size_t)(c1-q)==tl&&memcmp(q,t,tl)==0){
+      ph(c1+1,(size_t)(c2-c1-1));
+      fputs(P,stdout);
+      ph(c2+1,(size_t)(c3-c2-1));
+      ph(c3+1,(size_t)(end-c3-1));
+      break;
+    }
+    q=*end?end+1:end;
+  }
+  return 0;
+}
+MQ

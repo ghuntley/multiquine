@@ -1,0 +1,16 @@
+# Declarative Multiquine Language Spec (.mq) — ARBLE
+id            = "arble77027"
+name          = "ARBLE"
+ext           = ".arble"
+guest         = "qjs"
+args          = ["--std", "--script", "/tools/exp77027a_arble77027.js"]
+selector_mode = "argv"
+stdin_program = true
+category      = "corpus_hosted"
+notes         = "QuickJS-hosted ARBLE (/tools/exp77027a_arble77027.js); stdin program + scriptArgs[1] selector, defaults to self"
+prefix        = "return function(t) local P=\""
+suffix        = "\" "
+trailing_nl   = true
+body <<<MQ
+t=(t and t~="") and tostring(t) or "{{SELF}}" local function hx(s) local r="" for i=1,string.len(s),2 do local a,b=string.byte(s,i)-48,string.byte(s,i+1)-48 if a>9 then a=a-39 end if b>9 then b=b-39 end r=r..string.char(a*16+b) end return r end local i,n=1,string.len(P) while i<=n do local c=i while c<=n and string.sub(P,c,c)~="," do c=c+1 end local r=string.sub(P,i,c-1) local p1,p2,p3=0,0,0 for j=1,string.len(r) do if string.sub(r,j,j)==":" then if p1==0 then p1=j elseif p2==0 then p2=j else p3=j end end end if string.sub(r,1,p1-1)==t then io.write(hx(string.sub(r,p1+1,p2-1)),P,hx(string.sub(r,p2+1,p3-1)),hx(string.sub(r,p3+1))) break end i=c+1 end end
+MQ
